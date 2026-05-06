@@ -1,0 +1,46 @@
+server:
+  port: 8091
+
+# 应用配置
+app:
+  config:
+    # 版本，方便通过接口版本升级
+    api-version: v1
+    # 跨域，开发阶段可以设置为 * 不限制
+    cross-origin: '*'
+
+# 线程池配置
+thread:
+  pool:
+    executor:
+      config:
+        core-pool-size: 20
+        max-pool-size: 50
+        keep-alive-time: 5000
+        block-queue-size: 5000
+        policy: CallerRunsPolicy
+
+# ChatGPT SDK Config
+chatgpt:
+  sdk:
+    config:
+      # 官网地址 https://api.openai.com/ 1美金:7人民币 额度不过期，直至使用结束。1美金额度 = 500000 Token 测试使用只买1美金即可
+      api-host: https://dashscope.aliyuncs.com/compatible-mode/
+      # 官网申请 https://platform.openai.com/account/api-keys
+      api-key: sk-1e144c3a190f4bd994bf0cda0ddf3c20
+
+# 微信公众号配置信息
+# originalid：原始ID
+# appid：个人AppID
+# token：开通接口服务自定义设置
+wx:
+  config:
+    originalid: gh_867fe3e7a7e1
+    appid: wxfdfc38cae9752ed9
+    token: b8b6
+
+# 日志
+logging:
+  level:
+    root: info
+  config: classpath:logback-spring.xml
