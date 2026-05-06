@@ -18,7 +18,8 @@ public class Constants {
         SUCCESS("0000", "成功"),
         UN_ERROR("0001", "未知失败"),
         ILLEGAL_PARAMETER("0002", "非法参数"),
-        TOKEN_ERROR("0003", "权限拦截");
+        TOKEN_ERROR("0003", "权限拦截"),
+        ACCESS_LIMIT_ERROR("0004", "访问频次受限，请稍后重试");
 
         private String code;
         private String info;

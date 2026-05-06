@@ -1,6 +1,8 @@
 package cn.bugstack.chatgpt.data.domain.openai.service;
 
 import cn.bugstack.chatgpt.data.domain.openai.model.aggregates.ChatProcessAggregate;
+import cn.bugstack.chatgpt.data.domain.openai.service.rule.RuleFilterFactory;
+import cn.bugstack.chatgpt.data.domain.openai.service.rule.RuleResult;
 import cn.bugstack.chatgpt.data.types.common.Constants;
 import cn.bugstack.chatgpt.data.types.exception.ChatGPTException;
 import cn.bugstack.chatgpt.session.OpenAiSession;
@@ -9,8 +11,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyEmitter;
 
 import javax.annotation.Resource;
-import java.io.IOException;
-
 /**
  * @author Fuzhengwei bugstack.cn @小傅哥
  * @description
@@ -22,6 +22,9 @@ public abstract class AbstractChatService implements IChatService {
     @Resource
     protected OpenAiSession openAiSession;
 
+    @Resource
+    private RuleFilterFactory ruleFilterFactory;
+
     @Override
     public ResponseBodyEmitter completions(ResponseBodyEmitter emitter, ChatProcessAggregate chatProcess) {
         // 1. 请求应答
@@ -30,14 +33,20 @@ public abstract class AbstractChatService implements IChatService {
         });
         emitter.onError(throwable -> log.error("流式问答请求疫情，使用模型：{}", chatProcess.getModel(), throwable));
 
-        // 2. 应答处理
+        // 2. 规则过滤
+        RuleResult result = ruleFilterFactory.doFilter(chatProcess);
+        if (!result.isSuccess()) {
+            throw new ChatGPTException(result.getCode(), result.getInfo());
+        }
+
+        // 3. 应答处理
         try {
             this.doMessageResponse(chatProcess, emitter);
         } catch (Exception e) {
             throw new ChatGPTException(Constants.ResponseCode.UN_ERROR.getCode(), Constants.ResponseCode.UN_ERROR.getInfo());
         }
 
-        // 3. 返回结果
+        // 4. 返回结果
         return emitter;
     }
 
