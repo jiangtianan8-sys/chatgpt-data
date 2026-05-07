@@ -33,7 +33,7 @@ chatgpt:
       # 官网地址 https://api.openai.com/ 1美金:7人民币 额度不过期，直至使用结束。1美金额度 = 500000 Token 测试使用只买1美金即可
       api-host: https://sdk.xfg.im/
       # 官网申请 https://platform.openai.com/account/api-keys
-      api-key: sk-oQCvkUQ1IWJVC6y0076bFa272992485a********* - 替换为你找我拿到的 Key
+      api-key: ${CHATGPT_API_KEY:}
 
 # 微信公众号配置信息
 # originalid：原始ID
