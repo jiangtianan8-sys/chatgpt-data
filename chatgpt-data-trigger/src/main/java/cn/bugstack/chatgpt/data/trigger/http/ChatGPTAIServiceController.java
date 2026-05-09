@@ -7,7 +7,6 @@ import cn.bugstack.chatgpt.data.domain.openai.service.IChatService;
 import cn.bugstack.chatgpt.data.trigger.http.dto.ChatGPTRequestDTO;
 import cn.bugstack.chatgpt.data.types.common.Constants;
 import cn.bugstack.chatgpt.data.types.exception.ChatGPTException;
-import cn.bugstack.chatgpt.data.types.model.Response;
 import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
@@ -92,7 +91,7 @@ public class ChatGPTAIServiceController {
 
             // 3. 构建参数
             ChatProcessAggregate chatProcessAggregate = ChatProcessAggregate.builder()
-                    .token(token)
+                    .openid(token)
                     .model(request.getModel())
                     .messages(request.getMessages().stream()
                             .map(entity -> MessageEntity.builder()
