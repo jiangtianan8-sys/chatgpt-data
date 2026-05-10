@@ -2,6 +2,7 @@ package cn.bugstack.chatgpt.data.config;
 
 import cn.bugstack.chatgpt.session.OpenAiSession;
 import cn.bugstack.chatgpt.session.OpenAiSessionFactory;
+import cn.bugstack.chatgpt.session.Provider;
 import cn.bugstack.chatgpt.session.defaults.DefaultOpenAiSessionFactory;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -23,6 +24,8 @@ public class ChatGPTSDKConfig {
         configuration.setApiHost(properties.getApiHost());
         configuration.setAuthToken(properties.getAuthToken());
         configuration.setApiKey(properties.getApiKey());
+        // 阿里云百炼
+        configuration.setProvider(Provider.BAILIAN);
 
         // 2. 会话工厂
         OpenAiSessionFactory factory = new DefaultOpenAiSessionFactory(configuration);

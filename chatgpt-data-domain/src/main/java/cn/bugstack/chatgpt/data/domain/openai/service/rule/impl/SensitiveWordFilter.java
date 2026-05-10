@@ -1,12 +1,17 @@
 package cn.bugstack.chatgpt.data.domain.openai.service.rule.impl;
 
+import cn.bugstack.chatgpt.data.domain.openai.annotation.LogicStrategy;
 import cn.bugstack.chatgpt.data.domain.openai.model.aggregates.ChatProcessAggregate;
 import cn.bugstack.chatgpt.data.domain.openai.model.entity.MessageEntity;
 import cn.bugstack.chatgpt.data.domain.openai.model.entity.RuleLogicEntity;
+import cn.bugstack.chatgpt.data.domain.openai.model.entity.UserAccountQuotaEntity;
 import cn.bugstack.chatgpt.data.domain.openai.model.valobj.LogicCheckTypeVO;
 import cn.bugstack.chatgpt.data.domain.openai.service.rule.ILogicFilter;
+import cn.bugstack.chatgpt.data.domain.openai.service.rule.factory.DefaultLogicFactory;
 import com.github.houbb.sensitive.word.bs.SensitiveWordBs;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
 import java.util.List;
@@ -19,7 +24,10 @@ import java.util.stream.Collectors;
  * @date: 2026/5/9 14:50
  * @Version: 1.0
  */
-public class SensitiveWordFilter implements ILogicFilter {
+@Slf4j
+@Component
+@LogicStrategy(logicMode = DefaultLogicFactory.LogicModel.SENSITIVE_WORD)
+public class SensitiveWordFilter implements ILogicFilter<UserAccountQuotaEntity> {
     @Resource
     private SensitiveWordBs words;
 
@@ -27,7 +35,7 @@ public class SensitiveWordFilter implements ILogicFilter {
     private String whiteListStr;
 
     @Override
-    public RuleLogicEntity<ChatProcessAggregate> filter(ChatProcessAggregate chatProcess) throws Exception {
+    public RuleLogicEntity<ChatProcessAggregate> filter(ChatProcessAggregate chatProcess,UserAccountQuotaEntity data) throws Exception {
 
         // 白名单用户不受敏感词过滤限制
         if (chatProcess.isWhiteList(whiteListStr)) {
